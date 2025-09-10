@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Surat Rasmi Tidak Hadir ke Sekolah</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #fff; color: #000; }
+    .header { text-align: center; margin-bottom: 20px; }
+    .header h1 { margin: 0; }
+    form { max-width: 600px; margin: auto; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+    #output { white-space: pre-wrap; border: 1px solid #000; padding: 20px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>SK LUBOK TERUA</h1>
+    <h2>Surat Rasmi Tidak Hadir ke Sekolah</h2>
+  </div>
+  <form onsubmit="generateLetter(); return false;">
+    <label>Nama Murid:</label>
+    <input type="text" id="nama" required>
+
+    <label>Kelas:</label>
+    <input type="text" id="kelas" required>
+
+    <label>Tarikh Tidak Hadir:</label>
+    <input type="date" id="tarikh" required>
+
+    <label>Sebab Tidak Hadir (pilihan):</label>
+    <select id="sebab">
+      <option value="">(Sila pilih jika berkaitan)</option>
+      <option value="Demam / Sakit">Demam / Sakit</option>
+      <option value="Lawatan ke klinik / hospital">Lawatan ke klinik / hospital</option>
+      <option value="Urusan keluarga">Urusan keluarga</option>
+      <option value="Kemalangan">Kemalangan</option>
+      <option value="Lain-lain (sila nyatakan)">Lain-lain (sila nyatakan)</option>
+    </select>
+
+    <label>Nama Ibu/Bapa/Penjaga:</label>
+    <input type="text" id="penjaga" required>
+
+    <button type="submit">Jana Surat</button>
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    function generateLetter() {
+      const nama = document.getElementById("nama").value;
+      const kelas = document.getElementById("kelas").value;
+      const tarikh = document.getElementById("tarikh").value;
+      const sebab = document.getElementById("sebab").value;
+      const penjaga = document.getElementById("penjaga").value;
+
+      const line1 = "SK LUBOK TERUA";
+      const dateGenerated = new Date().toLocaleDateString("ms-MY");
+      const header = `${line1}\n${dateGenerated}\n\nGuru Kelas,\nSK Lubok Terua\n\n${capitalize("PERMOHONAN CUTI TIDAK HADIR KE SEKOLAH")}\n\n`;
+      const body = `Saya yang bertandatangan di bawah:\n\nNama Murid : ${nama}\nKelas      : ${kelas}\nTarikh Tidak Hadir : ${tarikh}${sebab ? `\nSebab Tidak Hadir : ${sebab}` : ""}\n\nDengan ini memohon cuti bagi anak saya atas alasan di atas.\n\nSekian, terima kasih.\n\nYang benar,\n\n__________________________\n${penjaga}\n(Ibu/Bapa/Penjaga)`;
+
+      document.getElementById("output").innerText = header + body;
+    }
+
+    function capitalize(text) {
+      return text.toUpperCase();
+    }
+  </script>
+</body>
+</html>
